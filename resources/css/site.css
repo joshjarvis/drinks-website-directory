@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../views";
+@source "../../content";
+
+
+body {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 300;
+    font-style: normal;
+    
+}
+
+#search-results {
+  max-height: 80vh;
+  z-index: 50;
+}
+
+.search-result-highlight {
+  background-color: #fef08a;
+}
+
+button {
+  cursor:pointer
+}
+
+[x-cloak] { display: none !important; }
+
+.fade-hidden {
+      opacity: 0;
+    }
+
+    

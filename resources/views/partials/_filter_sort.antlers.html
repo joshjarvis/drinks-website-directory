@@ -1,0 +1,149 @@
+<div class="nav-container-wrap min-h-[100px] flex flex-col min-h-[24px] justify-between">
+    <div x-data="{ panel: null }" class="nav-container-inner  grid grid-cols-12 gap-4 pb-20 leading-[1.2]">
+
+        <form id="searchForm" action="/search/results" x-show.immediate="panel === 'search'"
+            x-transition:enter="transition-opacity duration-500" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-200"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+            class="col-span-9 overflow-hidden">
+            <div class="nav-container-inner grid grid-cols-12 gap-4">
+                <div id="search-container" class="z-10 col-span-8">
+                    <input type="text" x-model="filters.search" placeholder="Search websites..."
+                        class="w-full p-3 border rounded-lg" @input.debounce.300ms="loadWebsites(1)">
+                </div>
+                <div class="col-span-1">
+                    <button class="cursor-pointer nav-item" type="submit">Submit</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="filter" x-show.immediate="panel === 'filter'" x-transition:enter="transition-opacity duration-500"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-200" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" class="col-span-9">
+
+            <div class="nav-container-inner grid grid-cols-12 gap-4">
+
+                <div id="cms-filter" class="col-span-2">
+                    <p class="underline mb-4">CMS</p>
+                    <ul>
+                        {{ taxonomy:cms_platform }}
+                        <li>
+                            <button type="button" class="filter-btn block w-full text-left py-1 pr-8 relative group"
+                                :class="{ 'bg-black px-1 text-white': filters.cms === '{{ slug }}' }"
+                                @click="setFilter('cms', '{{ slug }}')">
+                                {{ title }}
+
+                                <span x-show="filters.cms === '{{ slug }}'"
+                                    class="absolute right-2 top-1/2 transform -translate-y-1/2 text-white cursor-pointer"
+                                    @click.stop="setFilter('cms', null)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </li>
+                        {{ /taxonomy:cms_platform }}
+
+                    </ul>
+                </div>
+
+                <!-- Ecommerce Filter -->
+                <div id="ecommerce-filter" class="col-span-2">
+                    <p class="underline mb-4">Ecommerce</p>
+                    <ul>
+                        {{ taxonomy:ecommerce_platform }}
+                        <li>
+                            <button type="button" class="filter-btn block w-full text-left py-1 pr-8 relative group"
+                                :class="{ 'bg-black text-white': filters.ecommerce === '{{ slug }}' }"
+                                @click="setFilter('ecommerce', '{{ slug }}')">
+                                {{ title }}
+
+                                <span x-show="filters.ecommerce === '{{ slug }}'"
+                                    class="absolute right-2 top-1/2 transform -translate-y-1/2 text-white cursor-pointer"
+                                    @click.stop="setFilter('ecommerce', null)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </span>
+
+                            </button>
+                        </li>
+                        {{ /taxonomy:ecommerce_platform }}
+
+                    </ul>
+                </div>
+
+                <!-- Clear Filters -->
+                <div class="col-span-2">
+                    <button type="button" class="clear-filters px-4 py-2 bg-gray-500 text-white rounded w-full"
+                        @click="clearAllFilters()">
+                        Clear All Filters
+                    </button>
+
+                    <!-- Results Count -->
+                    <p class="mt-4 text-sm text-gray-600">
+                        <span x-show="!loading">
+                            Showing <span x-text="pagination.total_items"></span> websites
+                        </span>
+                        <span x-show="loading">Loading...</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="sort" x-show.immediate="panel === 'sort'" x-transition:enter="transition-opacity duration-500"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-200" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" class="col-span-9">
+            <div class="nav-container-inner grid grid-cols-12 gap-4">
+                <div class="col-span-2">
+                    <ul>
+                        <li>
+                            <button type="button" class="sort-btn">
+                                A > Z
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="sort-btn">
+                                Z > A
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="sort-btn">
+                                Newest > Oldest
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="sort-btn">
+                                Oldest > Newest
+                            </button>
+                        </li>
+
+
+                    </ul>
+                </div>
+
+
+
+            </div>
+        </div>
+
+        <button @click="panel = panel === 'search' ? null : 'search'" id="showSearchBtn"
+            class="col-start-10 min-h-[22px] self-start nav-item nav-item-search text-left"
+            type="button">Search</button>
+        <button @click="panel = panel === 'filter' ? null : 'filter'" id="showFilterBtn"
+            class="min-h-[22px] self-start nav-item nav-item-search text-left" type="button">Filter</button>
+        <button @click="panel = panel === 'sort' ? null : 'sort'" id="showSortBtn"
+            class="min-h-[22px] self-start nav-item nav-item-search text-left" type="button">Sort</button>
+
+    </div>
+</div>

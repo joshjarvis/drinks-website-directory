@@ -1,0 +1,234 @@
+title: Website
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: 'Basic Information'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              display: Title
+              validate:
+                - required
+              antlers: true
+          -
+            handle: website_url
+            field:
+              type: text
+              display: 'Website URL'
+              validate:
+                - required
+                - url
+          -
+            handle: name
+            field:
+              type: text
+              display: Name
+          -
+            handle: screenshot_url
+            field:
+              type: text
+              display: 'Screenshot URL'
+              visibility: read_only
+          -
+            handle: screenshot
+            field:
+              type: assets
+              display: Screenshot
+              container: assets
+              folder: screenshots
+              max_files: 1
+              restrict: true
+              mode: grid
+              validate:
+                - 'mimes:jpeg,jpg,png,webp'
+                - 'max:10240'
+              instructions: 'Upload or select a screenshot of this website'
+          -
+            handle: screenshot_capture
+            field:
+              type: capture_screenshot
+              display: 'Screenshot Actions'
+              instructions: 'Capture a screenshot of this website'
+      -
+        display: 'Core Platforms'
+        fields:
+          -
+            handle: cms_platform
+            field:
+              mode: typeahead
+              taxonomies:
+                - cms_platform
+              type: terms
+              display: 'CMS Platform'
+              max_items: 1
+          -
+            handle: ecommerce_platform
+            field:
+              mode: typeahead
+              taxonomies:
+                - ecommerce_platform
+              type: terms
+              display: 'Ecommerce Platform'
+              max_items: 1
+      -
+        display: 'Frontend Technologies'
+        fields:
+          -
+            handle: frontend_frameworks
+            field:
+              mode: select
+              taxonomies:
+                - frontend_frameworks
+              type: terms
+              display: 'Frontend Frameworks'
+          -
+            handle: javascript_libraries
+            field:
+              mode: typeahead
+              taxonomies:
+                - javascript_libraries
+              type: terms
+              display: 'JavaScript Libraries'
+          -
+            handle: ui_libraries
+            field:
+              mode: typeahead
+              taxonomies:
+                - ui_libraries
+              type: terms
+              display: 'UI Libraries'
+      -
+        display: 'Marketing & Analytics'
+        fields:
+          -
+            handle: email_marketing
+            field:
+              mode: typeahead
+              taxonomies:
+                - email_marketing
+              type: terms
+              display: 'Email Marketing'
+          -
+            handle: marketing_automation
+            field:
+              mode: typeahead
+              taxonomies:
+                - marketing_automation
+              type: terms
+              display: 'Marketing Automation'
+          -
+            handle: analytics_tracking
+            field:
+              mode: typeahead
+              taxonomies:
+                - analytics_tracking
+              type: terms
+              display: 'Analytics & Tracking'
+      -
+        display: 'Customer Experience'
+        fields:
+          -
+            handle: customer_reviews
+            field:
+              mode: typeahead
+              taxonomies:
+                - customer_reviews
+              type: terms
+              display: 'Customer Reviews'
+          -
+            handle: loyalty_rewards
+            field:
+              mode: typeahead
+              taxonomies:
+                - loyalty_rewards
+              type: terms
+              display: 'Loyalty & Rewards'
+          -
+            handle: subscription_management
+            field:
+              mode: typeahead
+              taxonomies:
+                - subscription_management
+              type: terms
+              display: 'Subscription Management'
+      -
+        display: 'Wine Industry Tools'
+        fields:
+          -
+            handle: wine_specific_tools
+            field:
+              mode: typeahead
+              taxonomies:
+                - wine_specific_tools
+              type: terms
+              display: 'Wine-Specific Tools'
+      -
+        display: 'Legacy/Raw Data'
+        fields:
+          -
+            handle: technologies
+            field:
+              type: textarea
+              display: 'Technologies (Raw)'
+              instructions: 'Legacy field - will be parsed and categorized'
+              visibility: read_only
+      -
+        display: 'Meta Data'
+        fields:
+          -
+            handle: airtable_id
+            field:
+              type: text
+              display: 'Airtable ID'
+              visibility: read_only
+          -
+            handle: updated_at
+            field:
+              type: date
+              time_enabled: true
+              display: 'Last Updated'
+              visibility: read_only
+          -
+            handle: tags
+            field:
+              type: text
+              display: Tags
+              instructions: 'Tags for categorization (age-gate, screenshot-failed, etc.)'
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: site_status
+            field:
+              mode: typeahead
+              taxonomies:
+                - site_status
+              type: terms
+              display: 'Site Status'
+              max_items: 1
+          -
+            handle: parent
+            field:
+              type: entries
+              collections:
+                - websites
+              max_items: 1
+              listable: false
+              localizable: true
+          -
+            handle: screenshot_status
+            field:
+             display: 'Screenshot Status'

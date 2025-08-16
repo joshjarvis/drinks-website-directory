@@ -1,0 +1,298 @@
+<!-- filepath: resources/views/admin/screenshot-review.antlers.html -->
+
+
+<div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold">Screenshot Review</h1>
+        <div class="flex space-x-4">
+            <button onclick="showSummary()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                Show Summary
+            </button>
+            <button onclick="exportIssues()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                Export Issues
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Options -->
+    <div class="mb-6 p-4 bg-gray-100 rounded-lg">
+        <div class="flex space-x-4">
+            <button onclick="filterByStatus('all')"
+                class="filter-btn active bg-gray-600 text-white px-3 py-1 rounded text-sm">
+                All ({{ websites | length }})
+            </button>
+            <button onclick="filterByStatus('no-screenshot')"
+                class="filter-btn bg-red-600 text-white px-3 py-1 rounded text-sm">
+                No Screenshot
+            </button>
+            <button onclick="filterByStatus('marked-retake')"
+                class="filter-btn bg-orange-600 text-white px-3 py-1 rounded text-sm">
+                Marked for Retake
+            </button>
+            <button onclick="filterByStatus('marked-broken')"
+                class="filter-btn bg-red-800 text-white px-3 py-1 rounded text-sm">
+                Marked as Broken
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4" id="websiteGrid">
+         {{ collection:websites paginate="200" as="websites" }}
+        {{ websites }}
+        
+        <div class="website-card border rounded-lg overflow-hidden shadow-sm" data-id="{{ id }}"
+            data-has-screenshot="{{ if screenshot }}true{{ else }}false{{ /if }}">
+
+            <!-- Header -->
+            <div class="p-3 bg-gray-50 border-b">
+                <h3 class="font-semibold text-sm truncate" title="{{ title }}">
+                    {{ title }}
+                </h3>
+                <a href="{{ website_url }}" target="_blank"
+                    class="text-blue-600 text-xs hover:underline truncate block">
+                    {{ website_url | parse_url host }}
+                </a>
+            </div>
+
+            <!-- Screenshot Area -->
+            <div class="relative bg-gray-200">
+                {{ if screenshot }}
+                {{ screenshot }}
+                <img src="{{ url }}" alt="{{ title }} screenshot" style="height: 300px; object-fit: cover;">
+                {{ /screenshot }}
+                {{ else }}
+                <div class="card-img-top bg-gray-200 flex items-center justify-center" style="height: 300px;">
+                    <span class="text-gray-500">No Screenshot</span>
+                </div>
+                {{ /if }}
+
+                <!-- Status Overlay -->
+                <div class="status-overlay absolute top-2 left-2 hidden">
+                    <span class="status-badge px-2 py-1 rounded text-xs font-medium"></span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="p-3 bg-white">
+                <div class="flex justify-between items-center space-x-2">
+                    <div class="flex space-x-1">
+                        <button onclick="markForRetake('{{ id }}')"
+                            class="retake-btn bg-orange-500 hover:bg-orange-600 text-white px-2 py-1 rounded text-xs transition-colors">
+                            Retake
+                        </button>
+                        <button onclick="markAsBroken('{{ id }}')"
+                            class="broken-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs transition-colors">
+                            Broken
+                        </button>
+                        <button onclick="markAsGood('{{ id }}')"
+                            class="good-btn bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs transition-colors">
+                            Good
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+       
+   
+        {{ /websites }}
+         <!-- Pagination Links -->
+        <div class="mt-8 flex justify-center">
+               {{ paginate }}
+    <a href="{{ prev_page }}">⬅ Previous</a>
+
+    {{ current_page }} of {{ total_pages }} pages
+    (There are {{ total_items }} posts)
+
+    <a href="{{ next_page }}">Next ➡</a>
+    {{ /paginate }}
+        </div>
+            {{ /collection:websites }}
+    </div>
+</div>
+
+
+<style>
+.filter-btn.active {
+    opacity: 1;
+}
+.filter-btn:not(.active) {
+    opacity: 0.7;
+}
+.website-card.hidden {
+    display: none;
+}
+.status-badge.retake {
+    background-color: #f59e0b;
+    color: white;
+}
+.status-badge.broken {
+    background-color: #ef4444;
+    color: white;
+}
+.status-badge.good {
+    background-color: #10b981;
+    color: white;
+}
+</style>
+
+<script>
+// Storage keys
+const STORAGE_KEYS = {
+    retake: 'retakeScreenshots',
+    broken: 'brokenSites',
+    good: 'goodScreenshots'
+};
+
+// Get stored data
+function getStoredData(key) {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS[key]) || '[]');
+}
+
+// Store data
+function storeData(key, id) {
+    let data = getStoredData(key);
+    if (!data.includes(id)) {
+        data.push(id);
+        localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(data));
+    }
+    // Remove from other categories
+    Object.keys(STORAGE_KEYS).forEach(otherKey => {
+        if (otherKey !== key) {
+            removeFromStorage(otherKey, id);
+        }
+    });
+}
+
+// Remove from storage
+function removeFromStorage(key, id) {
+    let data = getStoredData(key);
+    data = data.filter(item => item !== id);
+    localStorage.setItem(STORAGE_KEYS[key], JSON.stringify(data));
+}
+
+// Mark functions
+function markForRetake(id) {
+    storeData('retake', id);
+    updateCardStatus(id, 'retake');
+}
+
+function markAsBroken(id) {
+    storeData('broken', id);
+    updateCardStatus(id, 'broken');
+}
+
+function markAsGood(id) {
+    storeData('good', id);
+    updateCardStatus(id, 'good');
+}
+
+// Update card visual status
+function updateCardStatus(id, status) {
+    const card = document.querySelector(`[data-id="${id}"]`);
+    const overlay = card.querySelector('.status-overlay');
+    const badge = overlay.querySelector('.status-badge');
+    
+    overlay.classList.remove('hidden');
+    badge.className = `status-badge ${status}`;
+    badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+    
+    // Update button states
+    card.querySelectorAll('button').forEach(btn => {
+        btn.classList.remove('opacity-50');
+    });
+    card.querySelector(`.${status}-btn`).classList.add('opacity-50');
+}
+
+// Handle image load errors
+function handleImageError(img) {
+    img.parentElement.innerHTML = '<div class="w-full h-40 bg-red-200 flex items-center justify-center"><span class="text-red-600 text-sm">Failed to Load</span></div>';
+}
+
+// Filter functions
+function filterByStatus(status) {
+    const cards = document.querySelectorAll('.website-card');
+    const buttons = document.querySelectorAll('.filter-btn');
+    
+    // Update button states
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    cards.forEach(card => {
+        const id = card.dataset.id;
+        const hasScreenshot = card.dataset.hasScreenshot === 'true';
+        let show = false;
+        
+        switch(status) {
+            case 'all':
+                show = true;
+                break;
+            case 'no-screenshot':
+                show = !hasScreenshot;
+                break;
+            case 'marked-retake':
+                show = getStoredData('retake').includes(id);
+                break;
+            case 'marked-broken':
+                show = getStoredData('broken').includes(id);
+                break;
+        }
+        
+        card.style.display = show ? 'block' : 'none';
+    });
+}
+
+// Show summary
+function showSummary() {
+    const retake = getStoredData('retake');
+    const broken = getStoredData('broken');
+    const good = getStoredData('good');
+    
+    const summary = `
+Summary:
+- Marked for retake: ${retake.length}
+- Marked as broken: ${broken.length} 
+- Marked as good: ${good.length}
+- Total reviewed: ${retake.length + broken.length + good.length}
+
+Retake IDs: ${retake.join(', ') || 'None'}
+Broken IDs: ${broken.join(', ') || 'None'}
+Good IDs: ${good.join(', ') || 'None'}
+    `;
+    
+    alert(summary);
+}
+
+// Export issues
+function exportIssues() {
+    const retake = getStoredData('retake');
+    const broken = getStoredData('broken');
+    
+    const issues = {
+        retake_screenshots: retake,
+        broken_sites: broken,
+        timestamp: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(issues, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'screenshot-review-issues.json';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    // Show existing statuses
+    Object.keys(STORAGE_KEYS).forEach(key => {
+        getStoredData(key).forEach(id => {
+            updateCardStatus(id, key);
+        });
+    });
+    
+    console.log('Screenshot review loaded. Use showSummary() to see current status.');
+});
+</script>

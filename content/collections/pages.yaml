@@ -1,0 +1,14 @@
+title: Pages
+template: home
+layout: layout
+revisions: false
+route: '{slug}'
+sort_dir: asc
+preview_targets:
+  -
+    label: Entry
+    url: '{permalink}'
+    refresh: true
+structure:
+  root: true
+mount: home

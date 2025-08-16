@@ -1,0 +1,21 @@
+---
+id: recvbOzp12Ng0R9MS
+airtable_id: recvbOzp12Ng0R9MS
+title: 'Home Hill'
+name: 'Home Hill'
+website_url: 'http://www.homehillwines.com.au'
+updated_at: 1745294825
+blueprint: website
+tags:
+  - age-gate
+  - screenshot-failed
+ecommerce_platform:
+  - 'shopify'
+analytics_tracking:
+  - 'google-analytics'
+  - 'google-tag-manager'
+frontend_frameworks:
+  - 'bootstrap'
+javascript_libraries:
+  - 'jquery'
+---

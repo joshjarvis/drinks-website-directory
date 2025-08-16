@@ -1,0 +1,203 @@
+{{ if show_featured_website }}
+{{ partial:partials/feature_website }}
+{{ /if }}
+
+
+<div x-data="websiteFilter()" x-init="init()">
+    
+    <!-- Now the partial can access filters, loading, pagination -->
+    {{ partial:partials/filter_sort }}
+ <!-- Website Grid -->
+    <div class="grid grid-cols-4 gap-4 min-h-full" id="websitesContainer">
+        
+        <!-- Loading State -->
+        <div x-show="loading" class="col-span-4 text-center py-8">
+            <p class="text-lg">Loading websites...</p>
+        </div>
+        
+        <!-- No Results -->
+        <div x-show="!loading && websites.length === 0" class="col-span-4 text-center py-8">
+            <p class="text-lg">No websites match your filters.</p>
+        </div>
+        
+        <!-- Website Cards -->
+        <template x-for="website in websites" :key="website.slug">
+            <div class="card-container" 
+                 x-data="{ isVisible: false }" 
+                 x-init="setTimeout(() => isVisible = true, Math.random() * 500)"
+                 x-show="!loading"
+                 x-transition:enter="transition ease-in duration-800"
+                 x-transition:enter-start="opacity-0 transform scale-95"
+                 x-transition:enter-end="opacity-100 transform scale-100">
+                
+                <a :href="`/websites/${website.slug}`" class="block overflow-hidden group" x-show="isVisible"
+                    x-transition:enter="transition ease-in duration-800" x-transition:enter-start="fade-hidden"
+                    x-transition:enter-end="opacity-100">
+
+                    <div x-show="website.screenshot" class="relative min-h-[300px]">
+                        <img :src="website.screenshot" :alt="website.title + ' screenshot'" loading="lazy"
+                            style="height: 300px; object-fit: cover;">
+                    </div>
+                    <div x-show="!website.screenshot" class="card-img-top bg-gray-200 flex items-center justify-center" style="height: 300px;">
+                        <span class="text-gray-500">No Screenshot</span>
+                    </div>
+                </a>
+
+                <div class="flex justify-between items-center" x-show="isVisible"
+                    x-transition:enter="transition ease-in duration-800" x-transition:enter-start="fade-hidden"
+                    x-transition:enter-end="opacity-100">
+                    <a :href="`/websites/${website.slug}`">
+                        <h5 class="card-title uppercase tracking-wider" x-text="website.title"></h5>
+                    </a>
+                    <a :href="website.website_url" target="_blank">
+                        <img src="/assets/external-link.svg">
+                    </a>
+                </div>
+            </div>
+        </template>
+        
+        <!-- Pagination -->
+        <div x-show="!loading && pagination.total_pages > 1" class="col-span-4 mt-8 flex justify-center space-x-4">
+            <button 
+                x-show="pagination.current_page > 1"
+                @click="loadWebsites(pagination.current_page - 1)"
+                class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+            >
+                ⬅ Previous
+            </button>
+            
+            <span class="px-4 py-2">
+                <span x-text="pagination.current_page"></span> of <span x-text="pagination.total_pages"></span> pages
+                (<span x-text="pagination.total_items"></span> websites)
+            </span>
+            
+            <button 
+                x-show="pagination.current_page < pagination.total_pages"
+                @click="loadWebsites(pagination.current_page + 1)"
+                class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+            >
+                Next ➡
+            </button>
+        </div>
+    </div>
+</div> 
+
+<script>
+function websiteFilter() {
+    return {
+        websites: [],
+        loading: true,
+        filters: {
+            cms: null,
+            ecommerce: null,
+            search: ''
+        },
+        pagination: {
+            current_page: 1,
+            total_pages: 1,
+            total_items: 0,
+            per_page: 12
+        },
+        
+        async init() {
+            // Load initial data
+            await this.loadWebsites();
+            
+            // Load filters from URL
+            const params = new URLSearchParams(window.location.search);
+            this.filters.cms = params.get('cms');
+            this.filters.ecommerce = params.get('ecommerce');
+            this.filters.search = params.get('search') || '';
+            
+            // If there are URL params, reload with filters
+            if (params.has('cms') || params.has('ecommerce') || params.has('search')) {
+                await this.loadWebsites();
+            }
+        },
+        
+        async loadWebsites(page = 1) {
+            console.log('=== LOAD WEBSITES DEBUG ===');
+            console.log('Page:', page);
+            console.log('Current filters:', this.filters);
+            
+            this.loading = true;
+            
+            const params = new URLSearchParams({
+                page: page,
+                per_page: this.pagination.per_page,
+                ...(this.filters.cms && { cms: this.filters.cms }),
+                ...(this.filters.ecommerce && { ecommerce: this.filters.ecommerce }),
+                ...(this.filters.search && { search: this.filters.search })
+            });
+            
+            const url = `/api/websites/filter?${params}`;
+            console.log('API URL:', url);
+            
+            try {
+                const response = await fetch(url);
+                console.log('Response status:', response.status);
+                
+                const data = await response.json();
+                console.log('API Response:', data);
+                
+                this.websites = data.websites;
+                this.pagination = data.pagination;
+                
+                // Update URL without page reload
+                this.updateURL(page);
+                
+            } catch (error) {
+                console.error('Failed to load websites:', error);
+            } finally {
+                this.loading = false;
+            }
+        },
+        
+        updateURL(page = 1) {
+            const url = new URL(window.location);
+            
+            // Update filter params
+            Object.keys(this.filters).forEach(key => {
+                if (this.filters[key]) {
+                    url.searchParams.set(key, this.filters[key]);
+                } else {
+                    url.searchParams.delete(key);
+                }
+            });
+            
+            // Update page
+            if (page > 1) {
+                url.searchParams.set('page', page);
+            } else {
+                url.searchParams.delete('page');
+            }
+            
+            window.history.replaceState({}, '', url);
+        },
+        
+        setFilter(type, value) {
+            console.log('=== FILTER DEBUG ===');
+            console.log('Setting filter type:', type);
+            console.log('Setting filter value:', value);
+            console.log('Current filters before:', this.filters);
+            
+            this.filters[type] = this.filters[type] === value ? null : value;
+            
+            console.log('Current filters after:', this.filters);
+            console.log('About to call loadWebsites(1)');
+            
+            this.loadWebsites(1); // Reset to page 1 when filtering
+        },
+        
+        clearAllFilters() {
+            console.log('Clearing all filters');
+            this.filters = {
+                cms: null,
+                ecommerce: null,
+                search: ''
+            };
+            this.loadWebsites(1);
+        }
+    }
+}
+</script>

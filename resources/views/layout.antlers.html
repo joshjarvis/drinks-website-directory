@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ site:short_locale }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title ?? site:name }}</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+    {{ vite src="resources/js/site.js|resources/css/site.css" }}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+        rel="stylesheet">
+    
+</head>
+
+<body class="px-4 py-4">
+    <nav class="navbar navbar-expand-lg mb-2">
+        <div class="nav-container-wrap min-h-[100px] flex flex-col justify-between">
+            <div class="nav-container-inner grid grid-cols-12 gap-4 pb-35 leading-[1.2]">
+                <a class="nav-item-brand inline-block col-span-6 " href="/">DRINKS.DESIGN</a>
+                <a class="nav-item nav-item-brand col-span-3  " href="/">About</a>
+                <a class="nav-item nav-item-search" href="/">Subscribe</a>
+                <a class="nav-item nav-item-drink" href="/">Instagram</a>
+                <a class="nav-item nav-item-style" href="/">Contact</a>
+                <a href="/admin/screenshot-review" class="hidden nav-link">Screenshot Review</a>
+            </div>
+            <hr class="mt-2">
+        </div>
+
+
+    </nav>
+
+    <main class="min-h-full">
+        {{ template_content }}
+    </main>
+
+    <footer class=" mt-5">
+        <hr>
+        <p class="text-center text-muted">© {{ now format="Y" }} Wine Websites Directory</p>
+    </footer>
+</body>
+
+
+
+
+</html>

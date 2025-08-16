@@ -1,0 +1,29 @@
+title: Websites
+template: websites/show
+layout: layout
+mount: home
+taxonomies:
+  - cms_platform
+  - analytics_tracking
+  - customer_reviews
+  - email_marketing
+  - ecommerce_platform
+  - frontend_frameworks
+  - javascript_libraries
+  - loyalty_rewards
+  - marketing_automation
+  - site_status
+  - subscription_management
+  - ui_libraries
+  - wine_specific_tools
+revisions: false
+route: 'websites/{slug}'
+sort_dir: asc
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: Entry
+    url: '{permalink}'
+    refresh: true

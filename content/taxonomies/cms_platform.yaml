@@ -1,0 +1,4 @@
+title: 'CMS Platform'
+template: taxonomies/taxonomy_index
+term_template: taxonomies/taxonomy_index
+layout: layout

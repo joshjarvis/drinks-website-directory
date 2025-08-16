@@ -1,0 +1,201 @@
+<div>
+    <div class="grid grid-cols-1 gap-4" id="websitesContainer">
+        <div class="card-container">
+            <div class="flex justify-between items-center">
+                <a href="/websites/{{ slug}}">
+                    <h5 class="card-title font-bold uppercase tracking-wider">{{ title }}</h5>
+                </a>
+                <a href="{{ website_url }}" target="_blank"><img src="/assets/external-link.svg"></a>
+            </div>
+
+            {{ if screenshot }}
+            {{ screenshot }}
+            <img src="{{ url }}" alt="{{ title }} screenshot">
+            {{ /screenshot }}
+            {{ else }}
+            <div class="card-img-top bg-gray-200 flex items-center justify-center" style="height: 300px;">
+                <span class="text-gray-500">No Screenshot</span>
+            </div>
+            {{ /if }}
+
+            <div class="card-body pb-6">
+                <!-- CMS Platform -->
+                {{ if cms_platform }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">CMS</p>
+                    <p>
+                        {{ if cms_platform:is_array }}
+                        {{ cms_platform | pluck:title | implode:", " }}
+                        {{ else }}
+                        {{ cms_platform:title }}
+                        {{ /if }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- E-commerce Platform -->
+
+                {{ if ecommerce_platform }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">E-commerce</p>
+                    <p>
+                        {{ if ecommerce_platform:is_array }}
+                        {{ ecommerce_platform | pluck:title | implode:", " }}
+                        {{ else }}
+                        {{ ecommerce_platform:title }}
+                        {{ /if }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+
+                <!-- Email Marketing -->
+                {{ if email_marketing }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Email Marketing</p>
+                    <p>
+                        {{ email_marketing }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /email_marketing }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Marketing Automation -->
+                {{ if marketing_automation }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Marketing Automation</p>
+                    <p>
+                        {{ marketing_automation }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /marketing_automation }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Analytics -->
+                {{ if analytics_tracking }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Analytics</p>
+                    <p>
+                        {{ analytics_tracking }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /analytics_tracking }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Frontend Frameworks -->
+                {{ if frontend_frameworks }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Frontend</p>
+                    <p>
+                            {{ if frontend_frameworks:is_array }}
+                            {{ frontend_frameworks | pluck:title | implode:", " }}
+                            {{ else }}
+                            {{ frontend_frameworks:title }}
+                            {{ /if }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- JavaScript Libraries -->
+                {{ if javascript_libraries }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">JavaScript</p>
+                    <p>
+                        {{ javascript_libraries }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /javascript_libraries }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- UI Libraries -->
+                {{ if ui_libraries }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">UI Libraries</p>
+                    <p>
+                        {{ ui_libraries }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /ui_libraries }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Customer Reviews -->
+                {{ if customer_reviews }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Reviews</p>
+                    <p>
+                        {{ customer_reviews }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /customer_reviews }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Loyalty Programs -->
+                {{ if loyalty_rewards }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Loyalty</p>
+                    <p>
+                        {{ loyalty_rewards }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /loyalty_rewards }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Subscription Management -->
+                {{ if subscription_management }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Subscriptions</p>
+                    <p>
+                        {{ subscription_management }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /subscription_management }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Wine-specific Tools -->
+                {{ if wine_specific_tools }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Wine Tools</p>
+                    <p>
+                        {{ wine_specific_tools }}
+                        {{ title }}{{ if !last }}, {{ /if }}
+                        {{ /wine_specific_tools }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+
+                <!-- Other Technologies -->
+                {{ if technologies }}
+                <div class="grid grid-cols-2 uppercase">
+                    <p class="text-stone-500">Other Tools</p>
+                    <p>
+                        {{ technologies }}
+                        {{ title | raw}}{{ if !last }}, {{ /if }}
+                        {{ /technologies }}
+                    </p>
+                </div>
+                <hr>
+                {{ /if }}
+            </div>
+        </div>
+    </div>
+</div>

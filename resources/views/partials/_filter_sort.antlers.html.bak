@@ -1,0 +1,114 @@
+<div class="nav-container-wrap min-h-[100px] flex flex-col min-h-[24px] justify-between">
+    <div x-data="{ panel: null }" class="nav-container-inner  grid grid-cols-12 gap-4 pb-20 leading-[1.2]">
+
+        <form id="searchForm" action="/search/results" x-show.immediate="panel === 'search'"
+            x-transition:enter="transition-opacity duration-500" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity duration-200"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+            class="col-span-9 overflow-hidden">
+            <div class="nav-container-inner grid grid-cols-12 gap-4">
+                <div id="search-container" class="z-10 col-span-8">
+                    <input id="searchInput" class="bg-stone-100 w-full" type="search" name="q" placeholder="Search">
+                </div>
+                <div class="col-span-1">
+                    <button class="cursor-pointer nav-item" type="submit">Submit</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="filter" x-show.immediate="panel === 'filter'" x-transition:enter="transition-opacity duration-500"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-200" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" class="col-span-9">
+            <div class="nav-container-inner grid grid-cols-12 gap-4">
+                <div id="cms-filter" class="col-span-2">
+                    <p class="underline mb-4">CMS</p>
+                    <ul>
+                        {{ taxonomy:cms_platform }}
+                        <li>
+                            <a href="/{{ slug }}" class="filter-btn" >
+                                {{ title }}
+                            </a>
+                        </li>
+                        {{ /taxonomy:cms_platform }}
+                    </ul>
+                </div>
+                <div id="ecommerce-filter" class="col-span-2">
+                    <p class="underline mb-4">Ecommerce</p>
+                    <ul>
+                        {{ taxonomy:ecommerce_platform }}
+                        <li>
+                            <button type="button" class="filter-btn" data-slug="{{ slug }}">
+                                {{ title }}
+                            </button>
+                        </li>
+                        {{ /taxonomy:ecommerce_platform }}
+                    </ul>
+                </div>
+
+                <div id="email-filter" class="col-span-2">
+                    <p class="underline mb-4">Email Marketing</p>
+                    <ul>
+                        {{ taxonomy:email_marketing }}
+                        <li>
+                            <button type="button" class="filter-btn" data-slug="{{ slug }}">
+                                {{ title }}
+                            </button>
+                        </li>
+                        {{ /taxonomy:email_marketing }}
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="sort" x-show.immediate="panel === 'sort'" x-transition:enter="transition-opacity duration-500"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-200" x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" class="col-span-9">
+            <div class="nav-container-inner grid grid-cols-12 gap-4">
+                <div class="col-span-2">
+                    <ul>
+                        <li>
+                            <button type="button" class="sort-btn">
+                                A > Z
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="sort-btn">
+                                Z > A
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="sort-btn">
+                                Newest > Oldest
+                            </button>
+                        </li>
+
+                        <li>
+                            <button type="button" class="sort-btn">
+                                Oldest > Newest
+                            </button>
+                        </li>
+
+
+                    </ul>
+                </div>
+
+
+
+            </div>
+        </div>
+
+        <button @click="panel = panel === 'search' ? null : 'search'" id="showSearchBtn"
+            class="col-start-10 min-h-[22px] self-start nav-item nav-item-search text-left"
+            type="button">Search</button>
+        <button @click="panel = panel === 'filter' ? null : 'filter'" id="showFilterBtn"
+            class="min-h-[22px] self-start nav-item nav-item-search text-left" type="button">Filter</button>
+        <button @click="panel = panel === 'sort' ? null : 'sort'" id="showSortBtn"
+            class="min-h-[22px] self-start nav-item nav-item-search text-left" type="button">Sort</button>
+
+    </div>
+</div>

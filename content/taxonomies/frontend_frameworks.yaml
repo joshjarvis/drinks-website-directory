@@ -1,0 +1,9 @@
+title: 'Frontend Frameworks'
+preview_targets:
+  -
+    label: Term
+    url: '{permalink}'
+    refresh: true
+template: taxonomies/taxonomy_index
+term_template: taxonomies/taxonomy_index
+layout: layout

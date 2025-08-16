@@ -1,0 +1,24 @@
+---
+id: recDZbyo1inGzXekX
+airtable_id: recDZbyo1inGzXekX
+title: 'St Erth'
+name: 'St Erth'
+website_url: 'https://winecompanion.com.au/wineries/victoria/geelong/cj-wines'
+updated_at: 1745294907
+blueprint: website
+tags:
+  - age-gate
+  - screenshot-failed
+email_marketing:
+  - 'klaviyo'
+analytics_tracking:
+  - 'google-analytics'
+  - 'google-tag-manager'
+  - 'facebook-pixel'
+javascript_libraries:
+  - 'jquery'
+frontend_frameworks:
+  - 'vuejs'
+ui_libraries:
+  - 'fontawesome'
+---

@@ -1,0 +1,120 @@
+<div class="nav-container-wrap min-h-[100px] flex flex-col justify-between">
+    <div class="nav-container-inner grid grid-cols-12 gap-4 pb-35 text-black">
+
+        {{ featured_website }}
+
+        <div class="col-span-6 bg-gray-200 p-10">
+            <a href="/websites/{{ slug }}" class="block overflow-hidden group ">
+
+                {{ if screenshot }}
+                {{ screenshot }}
+                <img src="{{ url }}" alt="{{ title }} screenshot"
+                    class="transition-all duration-300 ease-in-out group-hover:scale-102"
+                    style="height: auto; object-fit: cover;">
+                {{ /screenshot }}
+                {{ else }}
+                <div class="card-img-top bg-gray-200 flex items-center justify-center" style="height: 300px;">
+                    <span class="text-gray-500">No Screenshot</span>
+                </div>
+                {{ /if }}
+
+            </a>
+        </div>
+
+        
+        <div class="flex flex-col col-start-7 col-span-2">
+            <h3 class="pb-4">Feature</h3>
+
+            <div class="flex flex-row pb-4">
+                <a href="/websites/{{ slug }}">
+                    <h5 class="card-title tracking-wider">{{ title }}</h5>
+                </a>
+                <a class="pl-2" href="{{ website_url }}" target="_blank">
+                    <img src="/assets/external-link.svg">
+                </a>
+            </div>
+
+            {{ if cms_platform }}
+
+            <p class="text-black">CMS >
+                <a href="{{ cms_platform:url }}">
+                    {{ if cms_platform:is_array }}
+                    {{ cms_platform | pluck:title | implode:", " }}
+                    {{ else }}
+                    {{ cms_platform:title }}
+                    {{ /if }}
+                </a>
+            </p>
+
+
+            {{ /if }}
+
+            <!-- E-commerce Platform -->
+
+            {{ if ecommerce_platform }}
+
+            <p class="text-black">E-commerce >
+                <a href="{{ ecommerce_platform:url }}">
+                    {{ if ecommerce_platform:is_array }}
+                    {{ ecommerce_platform | pluck:title | implode:", " }}
+                    {{ else }}
+                    {{ ecommerce_platform:title }}
+                    {{ /if }}
+                </a>
+            </p>
+
+            {{ /if }}
+
+
+            <!-- Email Marketing -->
+            {{ if email_marketing }}
+
+
+            <p class="text-black">Email Marketing >
+                <a href="{{ email_marketing:url }}">
+                {{ email_marketing }}
+                {{ title }}{{ if !last }}, {{ /if }}
+                {{ /email_marketing }}
+                </a>
+            </p>
+
+            {{ /if }}
+
+            <!-- Loyalty Programs -->
+            {{ if loyalty_rewards }}
+
+            <p class="text-black">Loyalty >
+                <a href="{{ loyalty_rewards:url }}">
+                    {{ loyalty_rewards }}
+                    {{ title }}{{ if !last }}, {{ /if }}
+                    {{ /loyalty_rewards }}
+                </a>
+            </p>
+
+            {{ /if }}
+
+            <!-- Subscription Management -->
+            {{ if subscription_management }}
+
+            <p class="text-black">Club >
+                <a href="{{ subscription_management:url }}">
+                {{ subscription_management }}
+                {{ title }}{{ if !last }}, {{ /if }}
+                {{ /subscription_management }}
+                </a>
+            </p>
+
+            {{ /if }}
+
+
+
+
+
+
+        </div>
+
+
+        {{ /featured_website }}
+    </div>
+    <hr class="my-2">
+</div>

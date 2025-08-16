@@ -1,0 +1,60 @@
+<div class="grid grid-cols-4 gap-4" id="websitesContainer">
+
+
+    {{ collection:websites
+    paginate="12"
+    as="websites"
+    taxonomy:cms_platform="{get:cms_platform}"
+    taxonomy:ecommerce_platform="{get:ecommerce_platform}"
+    }}
+
+    {{ if no_results }}
+    <p>Aww, there are no results.</p>
+    {{ /if }}
+
+
+
+    {{ websites }}
+
+    <div class="card-container">
+        <div class="flex justify-between items-center">
+                       <a href="{{ website_url }}" target="_blank">
+                <img src="/assets/external-link.svg">
+            </a>
+             <a href="/websites/{{ slug }}">
+                <h5 class="card-title font-bold uppercase tracking-wider">{{ title }}</h5>
+            </a>
+        </div>
+
+        <a href="/websites/{{ slug }}" class="block overflow-hidden">
+
+            {{ if screenshot }}
+            {{ screenshot }}
+            <img src="{{ url }}" alt="{{ title }} screenshot" style="height: 300px; object-fit: cover;">
+            {{ /screenshot }}
+            {{ else }}
+            <div class="card-img-top bg-gray-200 flex items-center justify-center" style="height: 300px;">
+                <span class="text-gray-500">No Screenshot</span>
+            </div>
+            {{ /if }}
+
+        </a>
+       
+    </div>
+
+
+    {{ /websites }}
+
+    {{ paginate }}
+    <a href="{{ prev_page }}">⬅ Previous</a>
+
+    {{ current_page }} of {{ total_pages }} pages
+    (There are {{ total_items }} posts)
+
+    <a href="{{ next_page }}">Next ➡</a>
+    {{ /paginate }}
+
+
+    {{ /collection:websites }}
+
+</div>

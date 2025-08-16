@@ -1,0 +1,30 @@
+<div class="grid grid-cols-3 gap-4" id="websitesContainer">
+
+
+    {{ search:results index="default" }}
+    {{ if no_results }}
+    <h2>No results found for {{ get:q }}.</h2>
+    {{ else }}
+    <div class="card-container">
+        <div class="flex justify-between items-center">
+            <a href="/websites/{{ slug }}">
+                <h5 class="card-title font-bold uppercase tracking-wider">{{ title }}</h5>
+            </a>
+            <a href="{{ website_url }}" target="_blank">
+                <img src="/assets/external-link.svg">
+            </a>
+        </div>
+
+        <a href="/websites/{{ slug }}" class="block overflow-hidden">
+
+
+            {{ screenshot }}
+            <img src="{{ url }}" alt="{{ title }} screenshot" style="height: 300px; object-fit: cover;">
+            {{ /screenshot }}
+        </a>
+
+    </div>
+    {{ /if }}
+    {{ /search:results }}
+
+</div>
