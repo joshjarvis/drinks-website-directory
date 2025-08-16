@@ -23,3 +23,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+public/assets/screenshots/
+storage/app/public/assets/screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
